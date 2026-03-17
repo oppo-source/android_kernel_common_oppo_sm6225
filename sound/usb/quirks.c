@@ -990,6 +990,7 @@ static int snd_usb_mbox2_boot_quirk(struct usb_device *dev)
 		new_device_descriptor, sizeof(*new_device_descriptor));
 	if (err < 0)
 		dev_dbg(&dev->dev, "error usb_get_descriptor: %d\n", err);
+
 	if (new_device_descriptor->bNumConfigurations > dev->descriptor.bNumConfigurations)
 		dev_dbg(&dev->dev, "error too large bNumConfigurations: %d\n",
 			new_device_descriptor->bNumConfigurations);
